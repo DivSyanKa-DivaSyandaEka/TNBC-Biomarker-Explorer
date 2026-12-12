@@ -7365,13 +7365,23 @@ about_page <- function() {
           tags$dt("Source Code Repository"),
           
           tags$dd(
-            "GitHub repository link pending"
+            tags$a(
+              "TNBC Biomarker Explorer — GitHub",
+              href = "https://github.com/DivSyanKa-DivaSyandaEka/TNBC-Biomarker-Explorer",
+              target = "_blank",
+              rel = "noopener noreferrer"
+            )
           ),
           
           tags$dt("Application Deployment"),
           
           tags$dd(
-            "shinyapps.io deployment pending"
+            tags$a(
+              "TNBC Biomarker Explorer — shinyapps.io",
+              href = "https://vviasyanda.shinyapps.io/tnbc-biomarker-explorer/",
+              target = "_blank",
+              rel = "noopener noreferrer"
+            )
           )
         )
       ),
