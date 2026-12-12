@@ -1,0 +1,5 @@
+"Check","Valid","Status"
+"Valid adjusted p-value range",TRUE,"PASS"
+"Significant DEG count matching",TRUE,"PASS"
+"Significant DEG IDs matching",TRUE,"PASS"
+"Top 20 genes available in VST",TRUE,"PASS"

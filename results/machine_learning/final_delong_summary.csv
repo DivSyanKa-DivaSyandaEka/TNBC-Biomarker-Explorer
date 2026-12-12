@@ -1,0 +1,2 @@
+"Perbandingan","AUC_RF","AUC_SVM","Selisih_AUC","Z_Statistic","P_Value","Alpha","Keputusan","Metode","Catatan","CI_Lower_Difference","CI_Upper_Difference"
+"SVM vs Random Forest",0.998214285714286,1,0.00178571428571428,0.707106781186545,0.479500122186955,0.05,"H0 gagal ditolak","Paired DeLong Test","Analisis eksploratif; jumlah testing terbatas dan AUC SVM sempurna",-0.00316394222982028,0.00673537080124884

@@ -1,0 +1,11 @@
+"Pemeriksaan","Valid"
+"Jumlah sampel testing utama tetap sesuai",TRUE
+"Jumlah subset Workflow_1 sesuai",TRUE
+"Jumlah sampel Workflow_2 sesuai",TRUE
+"Distribusi kelas Workflow_1 sesuai",TRUE
+"Tidak terdapat tumpang tindih dengan training",TRUE
+"Sampel Workflow_2 diprediksi benar",TRUE
+"Jumlah sampel confusion matrix sesuai",TRUE
+"Seluruh metrik berada pada rentang valid",TRUE
+"Perubahan metrik sesuai",TRUE
+"Tidak terdapat missing value",TRUE

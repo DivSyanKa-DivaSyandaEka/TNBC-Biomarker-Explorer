@@ -1,0 +1,6 @@
+"Check","Valid","Status"
+"Heatmap gene order",TRUE,"PASS"
+"Heatmap sample annotation order",TRUE,"PASS"
+"Default top 20 genes available",TRUE,"PASS"
+"Default heatmap dimension",TRUE,"PASS"
+"Finite expression values",TRUE,"PASS"

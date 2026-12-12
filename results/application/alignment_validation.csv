@@ -1,0 +1,7 @@
+"Check","Valid","Status"
+"DGE and annotation gene order",TRUE,"PASS"
+"DGE and VST gene order",TRUE,"PASS"
+"Metadata and VST sample order",TRUE,"PASS"
+"Metadata and PCA sample order",TRUE,"PASS"
+"Metadata and QC sample order",TRUE,"PASS"
+"Metadata and ML sample order",TRUE,"PASS"

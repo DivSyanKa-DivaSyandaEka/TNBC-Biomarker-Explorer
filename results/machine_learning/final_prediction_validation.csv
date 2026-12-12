@@ -1,0 +1,11 @@
+"Pemeriksaan","Valid"
+"Jumlah sampel testing sesuai",TRUE
+"Identitas sampel testing sesuai",TRUE
+"Tidak terdapat duplikasi sampel",TRUE
+"Tidak terdapat tumpang tindih dengan training",TRUE
+"Label aktual sesuai",TRUE
+"Probabilitas Random Forest valid",TRUE
+"Probabilitas SVM valid",TRUE
+"Threshold Random Forest sesuai",TRUE
+"Threshold SVM sesuai",TRUE
+"Tidak terdapat missing value",TRUE

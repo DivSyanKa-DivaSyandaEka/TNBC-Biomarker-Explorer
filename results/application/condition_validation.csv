@@ -1,0 +1,7 @@
+"Check","Valid","Status"
+"Valid condition labels",TRUE,"PASS"
+"Metadata and PCA condition",TRUE,"PASS"
+"Metadata and QC condition",TRUE,"PASS"
+"Metadata and ML condition",TRUE,"PASS"
+"PCA and ML workflow group",TRUE,"PASS"
+"Unique patient IDs",TRUE,"PASS"

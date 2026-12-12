@@ -1,0 +1,2 @@
+"sample_id","patient_id","workflow_group","Actual","RF_Probability_TNBC","RF_Predicted","SVM_Probability_TNBC","SVM_Predicted","RF_Error","SVM_Error"
+"TCGA-AO-A03U-01B","TCGA-AO-A03U","Workflow_1","TNBC",0.164,"Normal",0.284541977008705,"Normal",TRUE,TRUE

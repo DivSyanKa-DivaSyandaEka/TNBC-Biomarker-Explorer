@@ -1,0 +1,12 @@
+"Parameter","Jumlah"
+"Jumlah gen yang dianalisis",52511
+"Jumlah sampel",241
+"Jumlah sampel Normal",101
+"Jumlah sampel TNBC",140
+"Gen signifikan berdasarkan FDR",26390
+"Total gen diferensial",12467
+"Gen upregulated",7141
+"Gen downregulated",5326
+"Gen tidak memenuhi kriteria DEG",28129
+"Gen dengan padj tidak tersedia",11915
+"Jumlah kandidat gen teratas",20

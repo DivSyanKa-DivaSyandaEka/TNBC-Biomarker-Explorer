@@ -1,0 +1,6 @@
+"Fold","Jumlah_Sampel","Jumlah_Gen_Awal","Jumlah_Gen_Filtered","Jumlah_Gen_Referensi","Konvergensi_TRUE","Konvergensi_FALSE","Konvergensi_NA","Fit_Type","Jumlah_DEG_Signifikan","Upregulated","Downregulated","Jumlah_Fitur_Terpilih"
+1,154,60660,50513,16820,50506,0,7,"parametric",13701,8010,5691,20
+2,154,60660,49646,16650,49643,0,3,"parametric",13457,7782,5675,20
+3,155,60660,50282,16704,50277,0,5,"parametric",13351,7743,5608,20
+4,154,60660,49914,16967,49909,0,5,"parametric",13364,7722,5642,20
+5,155,60660,50529,16773,50523,0,6,"parametric",13579,7723,5856,20

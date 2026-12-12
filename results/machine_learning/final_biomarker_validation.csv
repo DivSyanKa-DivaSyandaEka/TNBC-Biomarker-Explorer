@@ -1,0 +1,13 @@
+"Pemeriksaan","Valid"
+"Jumlah kandidat biomarker sesuai",TRUE
+"Identitas gen sesuai fitur model",TRUE
+"Tidak terdapat duplikasi gene_id",TRUE
+"Tidak terdapat missing value",TRUE
+"Seluruh gen memenuhi kriteria adjusted p-value",TRUE
+"Seluruh gen memenuhi kriteria log2FoldChange",TRUE
+"Ranking Mean Decrease Gini sesuai",TRUE
+"Frekuensi seleksi CV valid",TRUE
+"Jumlah gen konsisten pada seluruh fold sesuai",TRUE
+"Perbandingan top 20 seluruh kohort sesuai",TRUE
+"Jumlah kandidat prioritas sesuai",TRUE
+"Grafik feature importance tersedia",TRUE

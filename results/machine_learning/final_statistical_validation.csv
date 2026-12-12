@@ -1,0 +1,11 @@
+"Pemeriksaan","Valid"
+"Confidence interval AUC berada pada rentang valid",TRUE
+"AUC berada dalam confidence interval",TRUE
+"Keterbatasan CI SVM terdokumentasi",TRUE
+"Selisih AUC sesuai",TRUE
+"P-value uji DeLong valid",TRUE
+"Titik ROC berada pada rentang valid",TRUE
+"Luas kurva ROC sesuai dengan AUC",TRUE
+"Titik operasi kedua model sesuai",TRUE
+"Jumlah sampel confusion matrix sesuai",TRUE
+"Jumlah data visualisasi metrik sesuai",TRUE

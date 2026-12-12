@@ -1,0 +1,7 @@
+"Model","Pemeriksaan","Nilai","Satuan"
+"Random Forest","OOB Error Rate",0.0362694300518135,"Proporsi"
+"Random Forest","OOB Accuracy",0.963730569948187,"Proporsi"
+"SVM","Jumlah Support Vector",72,"Sampel"
+"SVM","Support Vector Normal",36,"Sampel"
+"SVM","Support Vector TNBC",36,"Sampel"
+"SVM","Persentase Support Vector",37.3056994818653,"Persen"

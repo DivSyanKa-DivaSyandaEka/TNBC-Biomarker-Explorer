@@ -1,0 +1,2 @@
+"sample_id","patient_id","workflow_group","Actual","RF_Probability_TNBC","RF_Predicted","SVM_Probability_TNBC","SVM_Predicted"
+"TCGA-A7-A26F-01A","TCGA-A7-A26F","Workflow_2","TNBC",0.956,"TNBC",0.960261118273262,"TNBC"

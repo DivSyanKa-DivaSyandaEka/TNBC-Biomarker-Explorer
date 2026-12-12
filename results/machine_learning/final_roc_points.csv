@@ -1,0 +1,70 @@
+"Model","FPR","TPR","Threshold"
+"Random Forest",0,0,Inf
+"Random Forest",0,0.785714285714286,0.999
+"Random Forest",0,0.892857142857143,0.977
+"Random Forest",0,0.928571428571429,0.932
+"Random Forest",0,0.964285714285714,0.575
+"Random Forest",0.05,0.964285714285714,0.203
+"Random Forest",0.05,1,0.12
+"Random Forest",0.1,1,0.071
+"Random Forest",0.15,1,0.054
+"Random Forest",0.2,1,0.04
+"Random Forest",0.25,1,0.034
+"Random Forest",0.3,1,0.027
+"Random Forest",0.35,1,0.02
+"Random Forest",0.45,1,0.015
+"Random Forest",0.5,1,0.013
+"Random Forest",0.55,1,0.01
+"Random Forest",0.6,1,0.006
+"Random Forest",0.65,1,0.003
+"Random Forest",0.7,1,0.001
+"Random Forest",1,1,-Inf
+"Support Vector Machine",0,0,Inf
+"Support Vector Machine",0,0.0357142857142857,0.996505097446203
+"Support Vector Machine",0,0.0714285714285714,0.995945570518895
+"Support Vector Machine",0,0.107142857142857,0.995483584927673
+"Support Vector Machine",0,0.142857142857143,0.995275627719593
+"Support Vector Machine",0,0.178571428571429,0.994584718757346
+"Support Vector Machine",0,0.214285714285714,0.993928004046795
+"Support Vector Machine",0,0.25,0.993842662209707
+"Support Vector Machine",0,0.285714285714286,0.993636185834383
+"Support Vector Machine",0,0.321428571428571,0.99326281626475
+"Support Vector Machine",0,0.357142857142857,0.992748697359288
+"Support Vector Machine",0,0.392857142857143,0.992183164623348
+"Support Vector Machine",0,0.428571428571429,0.991027954090137
+"Support Vector Machine",0,0.464285714285714,0.989969921793389
+"Support Vector Machine",0,0.5,0.989002777943567
+"Support Vector Machine",0,0.535714285714286,0.986528346022409
+"Support Vector Machine",0,0.571428571428571,0.984738308039364
+"Support Vector Machine",0,0.607142857142857,0.984289355142618
+"Support Vector Machine",0,0.642857142857143,0.982399896389783
+"Support Vector Machine",0,0.678571428571429,0.980570288931285
+"Support Vector Machine",0,0.714285714285714,0.978921597653373
+"Support Vector Machine",0,0.75,0.975557442105239
+"Support Vector Machine",0,0.785714285714286,0.973046897841274
+"Support Vector Machine",0,0.821428571428571,0.972424982361078
+"Support Vector Machine",0,0.857142857142857,0.966309692200722
+"Support Vector Machine",0,0.892857142857143,0.955896379885938
+"Support Vector Machine",0,0.928571428571429,0.947308666050529
+"Support Vector Machine",0,0.964285714285714,0.613813833805573
+"Support Vector Machine",0,1,0.172100357530139
+"Support Vector Machine",0.05,1,0.0593752767676049
+"Support Vector Machine",0.1,1,0.0421933969274561
+"Support Vector Machine",0.15,1,0.0235775449920085
+"Support Vector Machine",0.2,1,0.0193233060768814
+"Support Vector Machine",0.25,1,0.0161792519712766
+"Support Vector Machine",0.3,1,0.0150331379818495
+"Support Vector Machine",0.35,1,0.0139127609833095
+"Support Vector Machine",0.4,1,0.0132857310790641
+"Support Vector Machine",0.45,1,0.0123513016279006
+"Support Vector Machine",0.5,1,0.0114213288587133
+"Support Vector Machine",0.55,1,0.0106651392907217
+"Support Vector Machine",0.6,1,0.0094785028582909
+"Support Vector Machine",0.65,1,0.00883493157157317
+"Support Vector Machine",0.7,1,0.00862681310633207
+"Support Vector Machine",0.75,1,0.00858118508778364
+"Support Vector Machine",0.8,1,0.00850898959264086
+"Support Vector Machine",0.85,1,0.00841055157659075
+"Support Vector Machine",0.9,1,0.007813687803177
+"Support Vector Machine",0.95,1,0.00675694377842088
+"Support Vector Machine",1,1,-Inf

@@ -1,0 +1,17 @@
+"Predicted","Actual","Count","Model","Jenis","Label"
+"Normal","Normal",20,"Random Forest","TN","20
+(TN)"
+"TNBC","Normal",0,"Random Forest","FP","0
+(FP)"
+"Normal","TNBC",1,"Random Forest","FN","1
+(FN)"
+"TNBC","TNBC",27,"Random Forest","TP","27
+(TP)"
+"Normal","Normal",20,"Support Vector Machine","TN","20
+(TN)"
+"TNBC","Normal",0,"Support Vector Machine","FP","0
+(FP)"
+"Normal","TNBC",1,"Support Vector Machine","FN","1
+(FN)"
+"TNBC","TNBC",27,"Support Vector Machine","TP","27
+(TP)"

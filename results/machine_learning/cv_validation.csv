@@ -1,0 +1,18 @@
+"Pemeriksaan","Valid"
+"Jumlah fold sesuai",TRUE
+"Jumlah sampel training sesuai",TRUE
+"Seluruh sampel memiliki nomor fold",TRUE
+"Ukuran setiap fold relatif seimbang",TRUE
+"Distribusi kondisi setiap fold sesuai",TRUE
+"Workflow_2 tersebar pada dua fold",TRUE
+"Seluruh iterasi mencakup data training",TRUE
+"Setiap sampel menjadi validasi tepat satu kali",TRUE
+"Setiap sampel menjadi pelatihan empat kali",TRUE
+"Tidak terdapat tumpang tindih sampel",TRUE
+"Tidak terdapat tumpang tindih pasien",TRUE
+"Tidak terdapat keterlibatan sampel testing",TRUE
+"Tidak terdapat keterlibatan pasien testing",TRUE
+"Kedua kondisi tersedia pada setiap pelatihan",TRUE
+"Kedua kondisi tersedia pada setiap validasi",TRUE
+"Kedua workflow tersedia pada setiap pelatihan",TRUE
+"Seluruh desain DESeq2 memiliki full rank",TRUE

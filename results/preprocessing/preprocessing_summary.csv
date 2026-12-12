@@ -1,0 +1,13 @@
+"Parameter","Sebelum","Sesudah"
+"Jumlah gen",60660,52511
+"Jumlah sampel",241,241
+"Jumlah sampel Normal",101,101
+"Jumlah sampel TNBC",140,140
+"Jumlah nilai dalam matriks",14619060,12655151
+"Jumlah count nol",6611640,4664372
+"Persentase count nol (%)",45.23,36.86
+"Rata-rata library size",58889195.81,58889107.56
+"Rata-rata gen terdeteksi",33225.81,33156.76
+"Rata-rata persentase gen terdeteksi (%)",54.77,63.14
+"Jumlah kategori jenis gen",40,39
+"Total raw counts",14192296191,14192274923

@@ -1,0 +1,12 @@
+"File","Available","Size_MB"
+"processed_data/deseq2_results.rds",TRUE,2.838
+"processed_data/gene_annotation_filtered.rds",TRUE,0.541
+"processed_data/vst_matrix.rds",TRUE,28.199
+"processed_data/pca_results.rds",TRUE,0.011
+"processed_data/pca_variance.rds",TRUE,0.002
+"processed_data/sample_metadata_preprocessed.rds",TRUE,0.002
+"processed_data/sample_qc.rds",TRUE,0.005
+"processed_data/significant_DEGs.rds",TRUE,0.727
+"processed_data/top20_genes.rds",TRUE,0.002
+"processed_data/ml_results.rds",TRUE,0.004
+"processed_data/model_metadata.rds",TRUE,0.002

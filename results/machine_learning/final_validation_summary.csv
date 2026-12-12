@@ -1,0 +1,30 @@
+"Tahap","Pemeriksaan","Valid"
+"Persiapan Data Training","Jumlah sampel training sesuai",TRUE
+"Persiapan Data Training","Identitas sampel training sesuai",TRUE
+"Persiapan Data Training","Urutan counts dan metadata sesuai",TRUE
+"Persiapan Data Training","Tidak terdapat duplikasi pasien",TRUE
+"Persiapan Data Training","Tidak terdapat sampel testing",TRUE
+"Persiapan Data Training","Tidak terdapat pasien testing",TRUE
+"Persiapan Data Training","Kedua kondisi tersedia",TRUE
+"Persiapan Data Training","Matriks desain full rank",TRUE
+"Seleksi Fitur Final","Sumber data sesuai training",TRUE
+"Seleksi Fitur Final","Referensi normalisasi sesuai training",TRUE
+"Seleksi Fitur Final","Tidak melibatkan sampel testing",TRUE
+"Seleksi Fitur Final","Jumlah fitur sesuai",TRUE
+"Seleksi Fitur Final","Seluruh ID fitur unik",TRUE
+"Seleksi Fitur Final","Seluruh fitur tersedia pada gen filtered",TRUE
+"Seleksi Fitur Final","Seluruh padj memenuhi kriteria",TRUE
+"Seleksi Fitur Final","Seluruh log2FoldChange memenuhi kriteria",TRUE
+"Seleksi Fitur Final","Seluruh fitur mencapai konvergensi",TRUE
+"Seleksi Fitur Final","Urutan fitur sesuai peringkat",TRUE
+"Seleksi Fitur Final","Size factor valid",TRUE
+"Pelatihan Model Final","Model Random Forest tersedia",TRUE
+"Pelatihan Model Final","Model SVM tersedia",TRUE
+"Pelatihan Model Final","Hyperparameter Random Forest sesuai",TRUE
+"Pelatihan Model Final","Hyperparameter SVM sesuai",TRUE
+"Pelatihan Model Final","Identitas fitur kedua model sesuai",TRUE
+"Pelatihan Model Final","Identitas sampel kedua model sesuai",TRUE
+"Pelatihan Model Final","Label training kedua model sesuai",TRUE
+"Pelatihan Model Final","Referensi normalisasi berasal dari training",TRUE
+"Pelatihan Model Final","Parameter standardisasi berasal dari training",TRUE
+"Pelatihan Model Final","Tidak melibatkan sampel testing",TRUE

@@ -1,0 +1,8 @@
+"Pemeriksaan","Valid"
+"Matriks pelatihan Random Forest",TRUE
+"Matriks validasi Random Forest",TRUE
+"Matriks pelatihan SVM",TRUE
+"Matriks validasi SVM",TRUE
+"Label pelatihan",TRUE
+"Label validasi",TRUE
+"Parameter standardisasi",TRUE

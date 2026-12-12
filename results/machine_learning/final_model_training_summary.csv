@@ -1,0 +1,3 @@
+"Model","Jumlah_Training","Jumlah_Fitur","Konfigurasi","Mean_AUC_CV","SD_AUC_CV","Standardisasi"
+"Random Forest",193,20,"Ntree = 500; Mtry = 8",0.988719193210881,0.0208137813237446,FALSE
+"Support Vector Machine",193,20,"Cost = 0.1; Gamma = 0.01",0.994342885375494,0.0111926472250151,TRUE

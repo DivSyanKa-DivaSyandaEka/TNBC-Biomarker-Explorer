@@ -1,0 +1,638 @@
+---
+title: "Visualisasi dan Interpretasi Hasil Analisis TNBC"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = TRUE,
+  error = FALSE,
+  fig.width = 10,
+  fig.height = 7,
+  dpi = 300
+)
+```
+# Tahap 4. Visualisasi Hasil Analisis
+## 4.1 Persiapan Package dan Pemanggilan Data
+**Tujuan:**
+Pada langkah ini dilakukan persiapan package dan pemanggilan data hasil analisis ekspresi gen diferensial yang telah disimpan pada tahap sebelumnya. Data tersebut digunakan untuk menghasilkan PCA Plot, Volcano Plot, dan Clustered Heatmap sesuai dengan panduan proyek UAS.
+```{r}
+# Memanggil package
+library(ggplot2)
+library(pheatmap)
+```
+```{r}
+# Memanggil hasil analisis ekspresi gen
+deg_annotated <- readRDS(
+  "processed_data/deseq2_results.rds"
+)
+
+# Memanggil daftar 20 gen teratas
+top20_genes <- readRDS(
+  "processed_data/top20_genes.rds"
+)
+
+# Memanggil matriks hasil transformasi VST
+vst_matrix <- readRDS(
+  "processed_data/vst_matrix.rds"
+)
+
+# Memanggil hasil PCA
+pca_df <- readRDS(
+  "processed_data/pca_results.rds"
+)
+
+# Memanggil persentase variansi PCA
+pca_variance_percentage <- readRDS(
+  "processed_data/pca_variance.rds"
+)
+
+# Memanggil metadata sampel
+model_metadata <- readRDS(
+  "processed_data/model_metadata.rds"
+)
+
+# Menentukan batas signifikansi
+alpha_threshold <- 0.05
+lfc_threshold <- 1
+
+# Membuat folder penyimpanan visualisasi
+dir.create(
+  "figures",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+```
+```{r}
+# Memeriksa dimensi data
+dim(deg_annotated)
+dim(top20_genes)
+dim(vst_matrix)
+dim(pca_df)
+dim(model_metadata)
+
+# Memeriksa jumlah sampel
+table(model_metadata$condition)
+
+# Memeriksa persentase variansi PCA
+round(pca_variance_percentage[1:2], 2)
+
+# Memeriksa kategori ekspresi gen
+table(deg_annotated$regulation)
+```
+```{r}
+# Memastikan kesesuaian data visualisasi
+stopifnot(
+  identical(
+    colnames(vst_matrix),
+    rownames(model_metadata)
+  ),
+
+  identical(
+    rownames(vst_matrix),
+    deg_annotated$gene_id
+  ),
+
+  identical(
+    as.character(pca_df$sample_id),
+    colnames(vst_matrix)
+  ),
+
+  all(
+    top20_genes$gene_id %in%
+      rownames(vst_matrix)
+  )
+)
+
+cat("Seluruh data berhasil dipanggil.\n")
+cat("Data siap digunakan untuk visualisasi.\n")
+```
+**Interpretasi Hasil:**
+Seluruh data hasil analisis ekspresi gen diferensial berhasil dipanggil kembali. Data terdiri atas hasil analisis DESeq2, daftar 20 gen teratas, matriks ekspresi hasil transformasi VST, hasil PCA, persentase variansi PCA, dan metadata sampel.
+Seluruh pemeriksaan validasi menunjukkan bahwa identitas gen dan sampel konsisten dengan hasil analisis sebelumnya. Data siap digunakan untuk pembuatan PCA Plot, Volcano Plot, dan Clustered Heatmap.
+
+
+
+## 4.2 PCA Plot
+**Tujuan:**
+PCA Plot digunakan untuk melihat pola pengelompokan sampel berdasarkan profil ekspresi gen, mengetahui pemisahan antara jaringan TNBC dan Normal, serta mengetahui persentase variansi yang dijelaskan oleh komponen utama PC1 dan PC2.
+```{r}
+# Menentukan urutan kondisi sampel
+pca_df$condition <- factor(
+  pca_df$condition,
+  levels = c("Normal", "TNBC")
+)
+
+# Mengambil persentase variansi PC1 dan PC2
+pc1_variance <- round(
+  pca_variance_percentage[1], 2
+)
+
+pc2_variance <- round(
+  pca_variance_percentage[2], 2
+)
+
+# Menghitung total variansi PC1 dan PC2
+total_variance <- round(
+  sum(pca_variance_percentage[1:2]), 2
+)
+
+# Menampilkan persentase variansi
+cat("PC1:", pc1_variance, "%\n")
+cat("PC2:", pc2_variance, "%\n")
+cat("Total variansi:", total_variance, "%\n")
+```
+```{r}
+# Menentukan warna kelompok sampel
+condition_colors <- c(
+  "Normal" = "#4E79A7",
+  "TNBC" = "#E15759"
+)
+
+# Membuat PCA Plot
+pca_plot <- ggplot(
+  pca_df,
+  aes(
+    x = PC1,
+    y = PC2,
+    color = condition
+  )
+) +
+  geom_point(
+    size = 3,
+    alpha = 0.8
+  ) +
+
+  scale_color_manual(
+    values = condition_colors,
+    labels = c(
+      "Normal (n = 101)",
+      "TNBC (n = 140)"
+    )
+  ) +
+
+  labs(
+    title = "PCA Plot: TNBC vs Normal",
+    subtitle = "500 gen dengan variansi tertinggi",
+    x = paste0(
+      "PC1 (", pc1_variance, "%)"
+    ),
+    y = paste0(
+      "PC2 (", pc2_variance, "%)"
+    ),
+    color = "Kondisi Sampel",
+    caption = paste0(
+      "TCGA-BRCA | 241 sampel | ",
+      "Total variansi PC1 dan PC2: ",
+      total_variance, "%"
+    )
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      size = 16,
+      hjust = 0.5
+    ),
+
+    plot.subtitle = element_text(
+      hjust = 0.5,
+      size = 11
+    ),
+
+    axis.title = element_text(
+      face = "bold"
+    ),
+
+    legend.position = "bottom",
+
+    legend.title = element_text(
+      face = "bold"
+    ),
+
+    panel.grid.minor = element_blank(),
+
+    plot.caption = element_text(
+      color = "gray40",
+      hjust = 0.5,
+      size = 10
+    )
+  )
+
+# Menampilkan PCA Plot
+print(pca_plot)
+```
+```{r}
+# Menyimpan PCA Plot dengan resolusi 300 DPI
+ggsave(
+  filename = "figures/PCA_TNBC_vs_Normal.png",
+  plot = pca_plot,
+  width = 10,
+  height = 7,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+# Memeriksa keberadaan file
+file.exists(
+  "figures/PCA_TNBC_vs_Normal.png"
+)
+```
+**Interpretasi Hasil:**
+Berdasarkan PCA Plot yang dihasilkan menggunakan 500 gen dengan variansi tertinggi, PC1 mampu menjelaskan 39,33% variansi data, sedangkan PC2 menjelaskan 12,56%. Kedua komponen utama tersebut secara keseluruhan menjelaskan 51,89% variansi data yang digunakan dalam PCA.
+Hasil visualisasi menunjukkan bahwa mayoritas sampel TNBC (titik merah) berada di sebelah kiri grafik, sedangkan mayoritas sampel Normal (titik biru) berada di sebelah kanan grafik. Kedua kelompok terlihat cukup jelas terpisah terutama pada sumbu PC1, meskipun masih terdapat beberapa sampel yang saling tumpang tindih.
+Selain itu, beberapa sampel Normal berada cukup jauh dari kelompok Normal lainnya pada sumbu PC2. Hal ini menunjukkan adanya variasi profil ekspresi gen di dalam kelompok Normal.
+Secara keseluruhan, hasil PCA menunjukkan adanya perbedaan pola ekspresi gen antara jaringan TNBC dan Normal. Namun, pemisahan kedua kelompok belum sepenuhnya sempurna.
+
+
+
+## 4.3 Volcano Plot
+**Tujuan:**
+Volcano Plot digunakan untuk memvisualisasikan hasil analisis ekspresi gen diferensial berdasarkan nilai log2FoldChange dan adjusted p-value. Visualisasi ini membantu mengidentifikasi gen yang mengalami peningkatan ekspresi (upregulated) dan penurunan ekspresi (downregulated) pada jaringan TNBC dibandingkan jaringan Normal.
+```{r}
+# Mengambil gen dengan adjusted p-value tersedia
+volcano_df <- deg_annotated[
+  !is.na(deg_annotated$padj),
+]
+
+# Menghitung -log10 adjusted p-value
+volcano_df$neg_log10_padj <-
+  -log10(volcano_df$padj)
+
+# Menentukan urutan kategori
+volcano_df$regulation <- factor(
+  volcano_df$regulation,
+  levels = c(
+    "Not Significant",
+    "Downregulated",
+    "Upregulated"
+  )
+)
+
+# Mengurutkan agar gen signifikan
+# ditampilkan di atas titik abu-abu
+volcano_df <- volcano_df[
+  order(volcano_df$regulation),
+]
+
+# Memeriksa jumlah gen yang divisualisasikan
+nrow(volcano_df)
+
+# Memeriksa kategori gen
+table(volcano_df$regulation)
+
+# Memeriksa nilai hasil transformasi
+summary(volcano_df$neg_log10_padj)
+```
+```{r}
+# Ambang batas log2FoldChange
+lfc_threshold <- 1
+
+# Ambang batas adjusted p-value
+alpha_threshold <- 0.05
+
+# Menghitung ambang batas sumbu Y
+padj_line <- -log10(alpha_threshold)
+
+cat("Batas log2FoldChange: ±", lfc_threshold, "\n")
+cat("Batas adjusted p-value:", alpha_threshold, "\n")
+cat("Batas -log10(padj):", padj_line, "\n")
+```
+```{r}
+# Menentukan warna kategori gen
+volcano_colors <- c(
+  "Not Significant" = "gray65",
+  "Downregulated" = "#4E79A7",
+  "Upregulated" = "#E15759"
+)
+
+# Membuat Volcano Plot
+volcano_plot <- ggplot(
+  volcano_df,
+  aes(
+    x = log2FoldChange,
+    y = neg_log10_padj,
+    color = regulation
+  )
+) +
+
+  geom_point(
+    size = 1,
+    alpha = 0.6
+  ) +
+
+  # Garis batas log2FoldChange
+  geom_vline(
+    xintercept = c(
+      -lfc_threshold,
+      lfc_threshold
+    ),
+    linetype = "dashed",
+    color = "gray30"
+  ) +
+
+  # Garis batas adjusted p-value
+  geom_hline(
+    yintercept = padj_line,
+    linetype = "dashed",
+    color = "gray30"
+  ) +
+
+  scale_color_manual(
+    values = volcano_colors,
+    breaks = c(
+      "Upregulated",
+      "Downregulated",
+      "Not Significant"
+    ),
+    labels = c(
+      "Upregulated (7.141)",
+      "Downregulated (5.326)",
+      "Not Significant (28.129)"
+    )
+  ) +
+
+  labs(
+    title = "Volcano Plot: TNBC vs Normal",
+    subtitle = "|log2FoldChange| >= 1 dan padj < 0.05",
+    x = "log2FoldChange (TNBC vs Normal)",
+    y = expression(-log[10](padj)),
+    color = "Kategori Gen",
+    caption = paste0(
+      "TCGA-BRCA | 40.596 gen divisualisasikan | ",
+      "11.915 gen dengan padj NA tidak ditampilkan"
+    )
+  ) +
+
+  theme_bw(base_size = 12) +
+
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      size = 16,
+      hjust = 0.5
+    ),
+
+    plot.subtitle = element_text(
+      hjust = 0.5,
+      size = 11
+    ),
+
+    axis.title = element_text(
+      face = "bold"
+    ),
+
+    legend.position = "bottom",
+
+    legend.title = element_text(
+      face = "bold"
+    ),
+
+    panel.grid.minor = element_blank(),
+
+    plot.caption = element_text(
+      color = "gray40",
+      hjust = 0.5,
+      size = 10
+    )
+  ) +
+
+  guides(
+    color = guide_legend(
+      override.aes = list(
+        size = 3,
+        alpha = 1
+      )
+    )
+  )
+
+# Menampilkan Volcano Plot
+print(volcano_plot)
+```
+```{r}
+# Menyimpan Volcano Plot dengan resolusi 300 DPI
+ggsave(
+  filename = "figures/Volcano_TNBC_vs_Normal.png",
+  plot = volcano_plot,
+  width = 10,
+  height = 7,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+# Memeriksa keberadaan file
+file.exists(
+  "figures/Volcano_TNBC_vs_Normal.png"
+)
+```
+**Interpretasi Hasil:**
+Berdasarkan hasil Volcano Plot, sebanyak 40.596 gen berhasil divisualisasikan dari total 52.511 gen yang dianalisis. Sebanyak 11.915 gen tidak ditampilkan karena tidak memiliki nilai adjusted p-value yang tersedia.
+Dengan menggunakan kriteria adjusted p-value kurang dari 0,05 dan nilai absolut log2FoldChange minimal 1, diperoleh 12.467 gen diferensial yang terdiri atas 7.141 gen upregulated dan 5.326 gen downregulated. Sementara itu, sebanyak 28.129 gen tidak memenuhi kombinasi kedua kriteria tersebut.
+Titik merah pada bagian kanan grafik menunjukkan gen yang mengalami peningkatan ekspresi pada jaringan TNBC dibandingkan jaringan Normal. Sebaliknya, titik biru pada bagian kiri grafik menunjukkan gen yang mengalami penurunan ekspresi. Titik abu-abu menunjukkan gen yang tidak memenuhi kriteria seleksi DEG.
+Jumlah gen upregulated yang lebih banyak dibandingkan gen downregulated menunjukkan bahwa peningkatan ekspresi lebih banyak ditemukan di antara gen diferensial yang teridentifikasi.
+Secara keseluruhan, hasil Volcano Plot menunjukkan adanya perbedaan ekspresi gen antara jaringan TNBC dan Normal. Gen yang memenuhi kriteria seleksi DEG dapat digunakan untuk menentukan kandidat biomarker dan mendukung interpretasi biologis lebih lanjut.
+
+
+
+## 4.4 Clustered Heatmap
+**Tujuan:**
+Clustered Heatmap digunakan untuk memvisualisasikan pola ekspresi 20 gen diferensial teratas pada jaringan TNBC dan Normal. Pengelompokan dilakukan terhadap gen dan sampel berdasarkan kemiripan profil ekspresinya menggunakan hierarchical clustering dengan Euclidean Distance dan Row Z-Score Scaling.
+```{r}
+# Mengambil ID 20 gen teratas
+heatmap_gene_ids <- top20_genes$gene_id
+
+# Mengambil data ekspresi 20 gen teratas
+heatmap_matrix <- vst_matrix[
+  heatmap_gene_ids,
+  ,
+  drop = FALSE
+]
+
+# Menggunakan nama gen sebagai label baris
+rownames(heatmap_matrix) <- top20_genes$gene_name
+
+# Memeriksa dimensi matriks
+dim(heatmap_matrix)
+
+# Menampilkan contoh matriks ekspresi
+print(
+  heatmap_matrix[1:5, 1:5]
+)
+
+# Memeriksa kesesuaian matriks
+stopifnot(
+  nrow(heatmap_matrix) == 20,
+  ncol(heatmap_matrix) == 241,
+  all(is.finite(heatmap_matrix)),
+  all(apply(heatmap_matrix, 1, sd) > 0)
+)
+```
+```{r}
+# Membuat anotasi kondisi sampel
+annotation_col <- data.frame(
+  Kondisi = model_metadata$condition,
+  row.names = rownames(model_metadata)
+)
+
+# Menyesuaikan urutan anotasi dengan matriks
+annotation_col <- annotation_col[
+  colnames(heatmap_matrix),
+  ,
+  drop = FALSE
+]
+
+# Menentukan warna anotasi
+annotation_colors <- list(
+  Kondisi = c(
+    "Normal" = "#4E79A7",
+    "TNBC" = "#E15759"
+  )
+)
+
+# Memeriksa jumlah sampel
+table(annotation_col$Kondisi)
+
+# Memastikan identitas dan urutan sampel sesuai
+stopifnot(
+  identical(
+    rownames(annotation_col),
+    colnames(heatmap_matrix)
+  )
+)
+```
+```{r}
+# Menentukan gradasi warna ekspresi gen
+heatmap_colors <- colorRampPalette(
+  c("#2166AC", "#FFFFFF", "#B2182B")
+)(100)
+
+# Membuat Clustered Heatmap
+heatmap_plot <- pheatmap(
+  heatmap_matrix,
+
+  # Standardisasi ekspresi setiap gen
+  scale = "row",
+
+  # Pengelompokan gen dan sampel
+  cluster_rows = TRUE,
+  cluster_cols = TRUE,
+
+  clustering_distance_rows = "euclidean",
+  clustering_distance_cols = "euclidean",
+  clustering_method = "complete",
+
+  # Anotasi kondisi sampel
+  annotation_col = annotation_col,
+  annotation_colors = annotation_colors,
+
+  # Pengaturan tampilan
+  color = heatmap_colors,
+  border_color = NA,
+
+  show_rownames = TRUE,
+  show_colnames = FALSE,
+
+  fontsize = 11,
+  fontsize_row = 10,
+
+  treeheight_row = 50,
+  treeheight_col = 50,
+
+  main = "Clustered Heatmap: Top 20 DEG TNBC vs Normal"
+)
+```
+```{r}
+# Membuka perangkat penyimpanan PNG
+png(
+  filename = "figures/Heatmap_Top20_TNBC_vs_Normal.png",
+  width = 3600,
+  height = 2400,
+  res = 300,
+  bg = "white"
+)
+
+# Menampilkan heatmap pada perangkat PNG
+grid::grid.newpage()
+grid::grid.draw(heatmap_plot$gtable)
+
+# Menutup perangkat penyimpanan
+dev.off()
+
+# Memeriksa keberadaan file
+file.exists(
+  "figures/Heatmap_Top20_TNBC_vs_Normal.png"
+)
+```
+**Interpretasi Hasil:**
+Clustered Heatmap dibuat menggunakan 20 gen diferensial teratas dan 241 sampel yang terdiri atas 101 sampel Normal dan 140 sampel TNBC. Data ekspresi yang digunakan merupakan hasil transformasi VST yang telah distandardisasi menggunakan Row Z-Score Scaling.
+Hasil visualisasi menunjukkan perbedaan pola ekspresi gen antara kedua kondisi. Mayoritas sampel Normal didominasi warna biru yang menunjukkan ekspresi relatif rendah, sedangkan mayoritas sampel TNBC didominasi warna merah yang menunjukkan ekspresi relatif tinggi. Pola tersebut sesuai dengan hasil analisis DESeq2, yaitu seluruh 20 gen teratas termasuk kategori upregulated.
+Dendrogram sampel menunjukkan pengelompokan yang cukup jelas antara jaringan TNBC dan Normal, meskipun masih terdapat beberapa sampel yang bergabung dengan kelompok kondisi lainnya. Dendrogram gen juga menunjukkan adanya beberapa gen dengan pola ekspresi yang mirip, seperti CCNB1 dan CCNB2, KIF2C dan CDC20, serta NUF2 dan SKA1.
+Secara keseluruhan, hasil Clustered Heatmap mendukung hasil PCA Plot dan Volcano Plot dalam menunjukkan perbedaan profil ekspresi gen antara jaringan TNBC dan Normal. Gen terpilih berpotensi menjadi kandidat biomarker, tetapi masih memerlukan validasi lebih lanjut untuk mengetahui kemampuan diagnostiknya.
+
+
+
+# Tahap 5. Interpretasi Biologis Kandidat Biomarker
+## 5.1 Tujuan Interpretasi Biologis
+Interpretasi biologis dilakukan untuk memahami fungsi gen diferensial teratas dan kaitannya dengan perkembangan Triple-Negative Breast Cancer (TNBC). Interpretasi didukung oleh penelitian terdahulu untuk mengetahui relevansi biologis gen yang berpotensi menjadi kandidat biomarker.
+
+
+## 5.2 Fungsi Biologis Kandidat Gen
+Berdasarkan hasil analisis DESeq2, diperoleh 20 gen diferensial teratas yang seluruhnya termasuk kategori upregulated dan berjenis protein_coding. Dari 20 gen tersebut, lima gen dipilih untuk dibahas lebih mendalam berdasarkan hasil analisis dan dukungan penelitian terdahulu.
+
+| Gen | Peringkat | Log2FoldChange | Fungsi Biologis |
+|---|---:|---:|---|
+| TPX2 | 1 | 4,6053 | Membantu pembentukan spindel saat pembelahan sel. |
+| PLK1 | 3 | 4,4196 | Mengatur siklus sel, terutama pada fase mitosis. |
+| AURKA | 4 | 3,8123 | Mengatur pembentukan spindel dan pembelahan sel. |
+| UBE2C | 12 | 5,2444 | Membantu penguraian protein pengatur mitosis. |
+| CCNB1 | 14 | 3,1691 | Mengatur transisi fase G2 menuju mitosis. |
+
+Kelima gen tersebut memiliki peran dalam pengaturan siklus sel dan pembelahan sel. Peningkatan ekspresi gen tersebut dapat mencerminkan tingginya aktivitas proliferasi atau perbanyakan sel tumor pada jaringan TNBC.
+
+
+## 5.3 Kesesuaian Hasil dengan Penelitian Terdahulu
+Hasil analisis ekspresi gen diferensial dibandingkan dengan beberapa penelitian terdahulu untuk mengetahui relevansi biologis gen yang ditemukan.
+
+**a. Elango et al. (2021)**
+Penelitian ini menunjukkan keterlibatan gen TPX2 dan UBE2C dalam perkembangan TNBC. Penurunan ekspresi kedua gen tersebut pada model eksperimen dapat menghambat pembentukan koloni sel TNBC.
+Hasil tersebut mendukung temuan penelitian ini, yaitu TPX2 dan UBE2C mengalami peningkatan ekspresi pada jaringan TNBC dibandingkan jaringan Normal.
+
+**b. Li et al. (2018)**
+Penelitian ini mengidentifikasi beberapa gen utama yang berkaitan dengan kanker payudara, termasuk AURKA, PLK1, dan CCNB1. Penelitian tersebut juga menemukan peningkatan ekspresi CCNB1 pada jaringan TNBC dibandingkan jaringan Normal.
+Ketiga gen tersebut termasuk dalam 20 gen diferensial teratas pada penelitian ini.
+
+**c. Bashari et al. (2025)**
+Penelitian ini menemukan peningkatan ekspresi beberapa gen, termasuk PLK1, KIF4A, CDCA5, dan UBE2C pada TNBC dibandingkan subtipe kanker payudara lainnya.
+Keempat gen tersebut juga ditemukan dalam daftar 20 gen diferensial teratas pada penelitian ini. Temuan tersebut memberikan dukungan tambahan terhadap potensi gen-gen tersebut sebagai kandidat biomarker TNBC.
+
+
+## 5.4 Interpretasi Biologis Kandidat Biomarker
+Berdasarkan hasil analisis DESeq2, gen TPX2 memiliki adjusted p-value terkecil dengan nilai log2FoldChange sebesar 4,605305. Nilai tersebut menunjukkan bahwa estimasi ekspresi TPX2 pada jaringan TNBC sekitar 24,34 kali ekspresinya pada jaringan Normal.
+Sementara itu, gen UBE2C memiliki nilai log2FoldChange terbesar di antara 20 gen teratas, yaitu 5,244386. Nilai tersebut menunjukkan bahwa estimasi ekspresi UBE2C pada jaringan TNBC sekitar 37,91 kali ekspresinya pada jaringan Normal.
+Peningkatan ekspresi gen TPX2, PLK1, AURKA, UBE2C, dan CCNB1 dapat mencerminkan peningkatan aktivitas siklus sel dan pembelahan sel pada jaringan TNBC. Interpretasi tersebut didukung oleh hasil penelitian terdahulu yang menunjukkan keterlibatan gen-gen tersebut dalam perkembangan kanker payudara.
+Berdasarkan hasil analisis dan dukungan literatur, gen-gen tersebut berpotensi menjadi kandidat biomarker untuk membedakan jaringan TNBC dan Normal. Identifikasi kandidat biomarker ini mendukung pengembangan penelitian deteksi kanker payudara yang relevan dengan Sustainable Development Goals (SDG) 3, yaitu Kehidupan Sehat dan Sejahtera.
+Namun, analisis ini masih terbatas pada perbandingan jaringan TNBC dengan jaringan Normal. Pengaruh perbedaan workflow dan sampel ekstrem terhadap ketahanan hasil juga belum diuji lebih lanjut. Oleh karena itu, gen yang ditemukan belum dapat dinyatakan sebagai biomarker spesifik TNBC maupun biomarker yang telah tervalidasi secara klinis.
+
+### Referensi Pendukung
+1. Elango, R., et al. (2021). Molecular subtyping and functional validation of TTK, TPX2, UBE2C, and LRP8 in sensitivity of TNBC to paclitaxel. *Molecular Therapy: Methods & Clinical Development*. https://doi.org/10.1016/j.omtm.2021.01.013
+2. Li, M. X., et al. (2018). Identification of potential core genes in triple negative breast cancer using bioinformatics analysis. *OncoTargets and Therapy*. https://doi.org/10.2147/OTT.S166567
+3. Bashari, N., et al. (2025). Therapeutic Potential of PLK1, KIF4A, CDCA5, UBE2C, CDT1, SKA3, AURKB, and PTTG1 Genes in Triple-Negative Breast Cancer: Correlating Their Expression with Sensitivity to GSK 461364 and IKK 16 Drugs. *Biochemical Genetics*. https://doi.org/10.1007/s10528-024-10907-1
+
+
+
+# Tahap 6. Kesimpulan Akhir
+Berdasarkan hasil analisis ekspresi gen diferensial menggunakan metode DESeq2 pada dataset TCGA-BRCA, sebanyak 52.511 gen dianalisis dari 241 sampel yang terdiri atas 101 jaringan Normal dan 140 jaringan Triple-Negative Breast Cancer (TNBC).
+Dengan menggunakan kriteria adjusted p-value kurang dari 0,05 dan nilai absolut log2FoldChange minimal 1, diperoleh 12.467 gen diferensial, yang terdiri atas 7.141 gen upregulated dan 5.326 gen downregulated.
+Hasil PCA Plot menunjukkan bahwa PC1 dan PC2 mampu menjelaskan 51,89% variansi pada 500 gen yang digunakan dalam PCA, dengan pengelompokan sampel TNBC dan Normal yang cukup jelas. Volcano Plot menunjukkan bahwa jumlah gen upregulated lebih banyak dibandingkan gen downregulated. Sementara itu, Clustered Heatmap menunjukkan bahwa mayoritas sampel TNBC memiliki ekspresi relatif lebih tinggi pada 20 gen diferensial teratas dibandingkan sampel Normal.
+Berdasarkan hasil analisis dan dukungan penelitian terdahulu, gen TPX2, PLK1, AURKA, UBE2C, dan CCNB1 berpotensi menjadi kandidat biomarker yang berkaitan dengan pengaturan siklus sel dan pembelahan sel.
+Penelitian ini menunjukkan adanya perbedaan profil ekspresi gen antara jaringan TNBC dan Normal serta mendukung pengembangan penelitian identifikasi biomarker kanker payudara yang relevan dengan SDG 3, yaitu Kehidupan Sehat dan Sejahtera. Meskipun demikian, diperlukan validasi lebih lanjut untuk memastikan kekhususan dan kemampuan diagnostik kandidat biomarker tersebut.

@@ -1,0 +1,8 @@
+"Pemeriksaan","Valid"
+"Seluruh fold tersedia",TRUE
+"Jumlah prediksi sesuai data training",TRUE
+"Setiap sampel diprediksi satu kali",TRUE
+"Seluruh ID training tersedia",TRUE
+"Tidak terdapat sampel testing",TRUE
+"Seluruh label sesuai metadata",TRUE
+"Seluruh probabilitas valid",TRUE

@@ -1,0 +1,7 @@
+"Pemeriksaan","Valid"
+"Jumlah sampel testing RF sesuai",TRUE
+"Jumlah sampel testing SVM sesuai",TRUE
+"Probabilitas RF sesuai",TRUE
+"Probabilitas SVM sesuai",TRUE
+"Label prediksi RF identik",TRUE
+"Label prediksi SVM identik",TRUE

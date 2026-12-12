@@ -1,0 +1,71 @@
+"Fold","Pemeriksaan","Valid"
+1,"Dimensi matriks pelatihan sesuai",TRUE
+1,"Dimensi matriks validasi sesuai",TRUE
+1,"Identitas dan urutan fitur sesuai",TRUE
+1,"Identitas sampel pelatihan sesuai",TRUE
+1,"Identitas sampel validasi sesuai",TRUE
+1,"Label pelatihan sesuai metadata",TRUE
+1,"Label validasi sesuai metadata",TRUE
+1,"Seluruh matriks tanpa missing value",TRUE
+1,"Seluruh nilai fitur finite",TRUE
+1,"Size factor valid dan sesuai sampel",TRUE
+1,"Parameter standardisasi sesuai pelatihan",TRUE
+1,"Penerapan standardisasi sesuai",TRUE
+1,"Tidak terdapat tumpang tindih sampel",TRUE
+1,"Tidak terdapat keterlibatan testing",TRUE
+2,"Dimensi matriks pelatihan sesuai",TRUE
+2,"Dimensi matriks validasi sesuai",TRUE
+2,"Identitas dan urutan fitur sesuai",TRUE
+2,"Identitas sampel pelatihan sesuai",TRUE
+2,"Identitas sampel validasi sesuai",TRUE
+2,"Label pelatihan sesuai metadata",TRUE
+2,"Label validasi sesuai metadata",TRUE
+2,"Seluruh matriks tanpa missing value",TRUE
+2,"Seluruh nilai fitur finite",TRUE
+2,"Size factor valid dan sesuai sampel",TRUE
+2,"Parameter standardisasi sesuai pelatihan",TRUE
+2,"Penerapan standardisasi sesuai",TRUE
+2,"Tidak terdapat tumpang tindih sampel",TRUE
+2,"Tidak terdapat keterlibatan testing",TRUE
+3,"Dimensi matriks pelatihan sesuai",TRUE
+3,"Dimensi matriks validasi sesuai",TRUE
+3,"Identitas dan urutan fitur sesuai",TRUE
+3,"Identitas sampel pelatihan sesuai",TRUE
+3,"Identitas sampel validasi sesuai",TRUE
+3,"Label pelatihan sesuai metadata",TRUE
+3,"Label validasi sesuai metadata",TRUE
+3,"Seluruh matriks tanpa missing value",TRUE
+3,"Seluruh nilai fitur finite",TRUE
+3,"Size factor valid dan sesuai sampel",TRUE
+3,"Parameter standardisasi sesuai pelatihan",TRUE
+3,"Penerapan standardisasi sesuai",TRUE
+3,"Tidak terdapat tumpang tindih sampel",TRUE
+3,"Tidak terdapat keterlibatan testing",TRUE
+4,"Dimensi matriks pelatihan sesuai",TRUE
+4,"Dimensi matriks validasi sesuai",TRUE
+4,"Identitas dan urutan fitur sesuai",TRUE
+4,"Identitas sampel pelatihan sesuai",TRUE
+4,"Identitas sampel validasi sesuai",TRUE
+4,"Label pelatihan sesuai metadata",TRUE
+4,"Label validasi sesuai metadata",TRUE
+4,"Seluruh matriks tanpa missing value",TRUE
+4,"Seluruh nilai fitur finite",TRUE
+4,"Size factor valid dan sesuai sampel",TRUE
+4,"Parameter standardisasi sesuai pelatihan",TRUE
+4,"Penerapan standardisasi sesuai",TRUE
+4,"Tidak terdapat tumpang tindih sampel",TRUE
+4,"Tidak terdapat keterlibatan testing",TRUE
+5,"Dimensi matriks pelatihan sesuai",TRUE
+5,"Dimensi matriks validasi sesuai",TRUE
+5,"Identitas dan urutan fitur sesuai",TRUE
+5,"Identitas sampel pelatihan sesuai",TRUE
+5,"Identitas sampel validasi sesuai",TRUE
+5,"Label pelatihan sesuai metadata",TRUE
+5,"Label validasi sesuai metadata",TRUE
+5,"Seluruh matriks tanpa missing value",TRUE
+5,"Seluruh nilai fitur finite",TRUE
+5,"Size factor valid dan sesuai sampel",TRUE
+5,"Parameter standardisasi sesuai pelatihan",TRUE
+5,"Penerapan standardisasi sesuai",TRUE
+5,"Tidak terdapat tumpang tindih sampel",TRUE
+5,"Tidak terdapat keterlibatan testing",TRUE

@@ -1,0 +1,7 @@
+"Parameter","Nilai"
+"Random seed","42"
+"Rasio training","0.8"
+"Rasio testing","0.2"
+"Jumlah fold","5"
+"Kelas positif","TNBC"
+"Dasar stratifikasi","Condition dan workflow_group"

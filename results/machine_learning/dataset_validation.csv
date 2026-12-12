@@ -1,0 +1,22 @@
+"Pemeriksaan","Valid"
+"Dimensi raw count matrix",TRUE
+"Tipe data integer",TRUE
+"Tidak terdapat missing value pada counts",TRUE
+"Tidak terdapat nilai negatif",TRUE
+"Seluruh nilai counts finite",TRUE
+"Tidak terdapat sampel dengan total count nol",TRUE
+"Tidak terdapat duplikasi ID gen",TRUE
+"Tidak terdapat duplikasi ID sampel",TRUE
+"Metadata dan anotasi tanpa missing value",TRUE
+"Tidak terdapat duplikasi ID pasien",TRUE
+"Jumlah pasien unik sesuai",TRUE
+"ID gen pada anotasi unik",TRUE
+"ID sampel pada metadata unik",TRUE
+"Kesesuaian sampel dengan metadata",TRUE
+"Kesesuaian sampel dengan metadata pemodelan",TRUE
+"Kesesuaian identitas dan urutan gen",TRUE
+"Kesesuaian identitas pasien",TRUE
+"Kesesuaian kondisi sampel",TRUE
+"Distribusi kondisi sampel sesuai",TRUE
+"Distribusi workflow sesuai",TRUE
+"Level faktor kondisi dan workflow sesuai",TRUE

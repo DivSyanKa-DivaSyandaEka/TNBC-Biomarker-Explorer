@@ -1,0 +1,40 @@
+
+# R session and RStudio files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Raw datasets
+raw_data/
+
+# Compressed archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Deployment configuration
+app/rsconnect/
+
+# Temporary files
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Credentials and secrets
+.env
+.env.*
+credentials.json
+secrets.json
+*.pem
+*.key

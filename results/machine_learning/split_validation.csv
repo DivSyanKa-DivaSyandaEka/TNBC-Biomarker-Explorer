@@ -1,0 +1,13 @@
+"Pemeriksaan","Valid"
+"Jumlah sampel training sesuai",TRUE
+"Jumlah sampel testing sesuai",TRUE
+"Seluruh sampel tercakup tepat satu kali",TRUE
+"Tidak terdapat tumpang tindih ID sampel",TRUE
+"Tidak terdapat tumpang tindih ID pasien",TRUE
+"ID pasien training unik",TRUE
+"ID pasien testing unik",TRUE
+"Distribusi kondisi sesuai",TRUE
+"Distribusi kondisi dan workflow sesuai",TRUE
+"Tidak terdapat missing value pada pembagian",TRUE
+"Kesesuaian penanda training dan testing",TRUE
+"Kesesuaian ID dengan raw count matrix",TRUE

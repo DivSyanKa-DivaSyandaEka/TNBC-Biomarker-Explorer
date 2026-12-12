@@ -1,0 +1,6 @@
+"sample_id","patient_id","condition","library_size","detected_genes","percentage_detected","library_size_outlier","detected_genes_outlier","workflow_version","workflow_group","data_release"
+"TCGA-A7-A26F-01A","TCGA-A7-A26F","TNBC",76605936,49230,81.16,FALSE,TRUE,"5a02c12930eb23436322a7494047b907b97570c5","Workflow_2","36.0 - 46.0"
+"TCGA-A7-A26I-01A","TCGA-A7-A26I","TNBC",94576865,50028,82.47,FALSE,TRUE,"5a02c12930eb23436322a7494047b907b97570c5","Workflow_2","36.0 - 46.0"
+"TCGA-AC-A2QH-01A","TCGA-AC-A2QH","TNBC",73893785,43371,71.5,FALSE,TRUE,"5a02c12930eb23436322a7494047b907b97570c5","Workflow_2","36.0 - 46.0"
+"TCGA-BH-A18G-01A","TCGA-BH-A18G","TNBC",38201082,25186,41.52,FALSE,TRUE,"5d8c131bbff59fb0c969217fc1d44e6d1503cd1f","Workflow_1","32.0 - 46.0"
+"TCGA-BH-A1EO-11A","TCGA-BH-A1EO","Normal",99434546,31423,51.8,TRUE,FALSE,"5d8c131bbff59fb0c969217fc1d44e6d1503cd1f","Workflow_1","32.0 - 46.0"

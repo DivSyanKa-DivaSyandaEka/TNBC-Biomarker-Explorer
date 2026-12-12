@@ -1,0 +1,61 @@
+"Fold","Pemeriksaan","Valid"
+1,"Kesesuaian sampel pelatihan",TRUE
+1,"Tidak melibatkan sampel validasi",TRUE
+1,"Tidak melibatkan sampel testing",TRUE
+1,"Referensi normalisasi sesuai data pelatihan",TRUE
+1,"Size factor valid dan sesuai sampel",TRUE
+1,"Jumlah fitur sesuai",TRUE
+1,"Seluruh ID fitur unik",TRUE
+1,"Seluruh fitur tersedia pada gen filtered",TRUE
+1,"Seluruh padj memenuhi kriteria",TRUE
+1,"Seluruh log2FoldChange memenuhi kriteria",TRUE
+1,"Seluruh fitur mencapai konvergensi",TRUE
+1,"Urutan gen terpilih sesuai peringkat",TRUE
+2,"Kesesuaian sampel pelatihan",TRUE
+2,"Tidak melibatkan sampel validasi",TRUE
+2,"Tidak melibatkan sampel testing",TRUE
+2,"Referensi normalisasi sesuai data pelatihan",TRUE
+2,"Size factor valid dan sesuai sampel",TRUE
+2,"Jumlah fitur sesuai",TRUE
+2,"Seluruh ID fitur unik",TRUE
+2,"Seluruh fitur tersedia pada gen filtered",TRUE
+2,"Seluruh padj memenuhi kriteria",TRUE
+2,"Seluruh log2FoldChange memenuhi kriteria",TRUE
+2,"Seluruh fitur mencapai konvergensi",TRUE
+2,"Urutan gen terpilih sesuai peringkat",TRUE
+3,"Kesesuaian sampel pelatihan",TRUE
+3,"Tidak melibatkan sampel validasi",TRUE
+3,"Tidak melibatkan sampel testing",TRUE
+3,"Referensi normalisasi sesuai data pelatihan",TRUE
+3,"Size factor valid dan sesuai sampel",TRUE
+3,"Jumlah fitur sesuai",TRUE
+3,"Seluruh ID fitur unik",TRUE
+3,"Seluruh fitur tersedia pada gen filtered",TRUE
+3,"Seluruh padj memenuhi kriteria",TRUE
+3,"Seluruh log2FoldChange memenuhi kriteria",TRUE
+3,"Seluruh fitur mencapai konvergensi",TRUE
+3,"Urutan gen terpilih sesuai peringkat",TRUE
+4,"Kesesuaian sampel pelatihan",TRUE
+4,"Tidak melibatkan sampel validasi",TRUE
+4,"Tidak melibatkan sampel testing",TRUE
+4,"Referensi normalisasi sesuai data pelatihan",TRUE
+4,"Size factor valid dan sesuai sampel",TRUE
+4,"Jumlah fitur sesuai",TRUE
+4,"Seluruh ID fitur unik",TRUE
+4,"Seluruh fitur tersedia pada gen filtered",TRUE
+4,"Seluruh padj memenuhi kriteria",TRUE
+4,"Seluruh log2FoldChange memenuhi kriteria",TRUE
+4,"Seluruh fitur mencapai konvergensi",TRUE
+4,"Urutan gen terpilih sesuai peringkat",TRUE
+5,"Kesesuaian sampel pelatihan",TRUE
+5,"Tidak melibatkan sampel validasi",TRUE
+5,"Tidak melibatkan sampel testing",TRUE
+5,"Referensi normalisasi sesuai data pelatihan",TRUE
+5,"Size factor valid dan sesuai sampel",TRUE
+5,"Jumlah fitur sesuai",TRUE
+5,"Seluruh ID fitur unik",TRUE
+5,"Seluruh fitur tersedia pada gen filtered",TRUE
+5,"Seluruh padj memenuhi kriteria",TRUE
+5,"Seluruh log2FoldChange memenuhi kriteria",TRUE
+5,"Seluruh fitur mencapai konvergensi",TRUE
+5,"Urutan gen terpilih sesuai peringkat",TRUE
