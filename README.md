@@ -1242,9 +1242,9 @@ Proyek tidak menetapkan lisensi independen terhadap dataset asli TCGA.
 | Kontrol adjusted p-value | Tersedia pada aplikasi |
 | Tabel pencarian gen | Gene Explorer |
 | Sains Terbuka | Overview, About Project, dan README |
-| Publikasi shinyapps.io | Berhasil |
-| Skrip R terstruktur | Sembilan skrip R tersedia dan lolos validasi sintaks |
-| Repository GitHub | Dalam proses finalisasi |
+| Publikasi shinyapps.io | Berhasil dan terverifikasi |
+| Skrip R terstruktur | Tersedia dan telah melalui validasi sintaks |
+| Repository GitHub | Dipublikasikan dan terverifikasi |
 | Edu-Technoecopreneurship | Purwarupa platform edukasi bioinformatika |
 | Laporan teknis PDF | Dalam tahap penyusunan |
 | Salindia presentasi PDF | Dalam tahap penyusunan |
@@ -1282,12 +1282,12 @@ Proyek tidak menetapkan lisensi independen terhadap dataset asli TCGA.
 | shinyapps.io Deployment | Completed |
 | Online Application Testing | Completed |
 | GitHub Repository Setup | Completed |
-| Git LFS Configuration | Locally Verified |
-| README Documentation | In Progress |
-| Structured R Script Preparation | Completed - Syntax Verified |
-| Source Code and Data Publication | In Progress |
-| Repository Reproducibility Testing | Pending |
-| Final Application Redeployment | Pending |
+| Git LFS Configuration | Completed |
+| README Documentation | Completed |
+| Structured R Script Preparation | Completed |
+| Source Code and Data Publication | Completed |
+| Repository Reproducibility Testing | Repository verified; full pipeline rerun not performed |
+| Final Application Redeployment | Completed |
 | Technical Report | Pending |
 | Presentation Slides | Pending |
 
@@ -1315,6 +1315,24 @@ Dokumentasi hasil penelitian:
 - [Machine Learning Figures](figures/machine_learning/)
 - [R Shiny Source Code](app/app.R)
 - [Live Application](https://vviasyanda.shinyapps.io/tnbc-biomarker-explorer/)
+
+
+### Ketersediaan Data dan Reproduksibilitas
+
+Data mentah dan salinan lengkap data klinis tidak disertakan dalam repository.
+Data tersebut dapat diperoleh kembali melalui NCI Genomic Data Commons
+menggunakan workflow `01_download_data.Rmd` atau `scripts/01_download_data.R`.
+
+File klinis yang tidak dipublikasikan:
+
+- `metadata/clinical_brca.csv`
+- `metadata/clinical_brca.rds`
+
+Repository menyediakan kode sumber, data terproses, hasil analisis,
+dan objek RDS yang diperlukan untuk menjalankan aplikasi Shiny.
+Validasi sintaks skrip dan pengujian aplikasi telah dilakukan.
+Eksekusi ulang keseluruhan pipeline dari awal setelah publikasi
+repository belum dilakukan.
 
 ## Research Limitations
 
