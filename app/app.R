@@ -7523,46 +7523,12 @@ about_page <- function() {
         class = "reference-list",
         
         tags$p(
-          "The Cancer Genome Atlas Network. (2012). ",
-          "Comprehensive molecular portraits of human breast tumours. ",
-          tags$em("Nature"),
-          ", 490, 61–70. ",
+          "Bashari, N., Naghizadeh, M., Chegini, M. K., Sadeghi, E. S., Zamani, A., & Mahdevar, M. (2025). Therapeutic potential of PLK1, KIF4A, CDCA5, UBE2C, CDT1, SKA3, AURKB, and PTTG1 genes in triple-negative breast cancer: Correlating their expression with sensitivity to GSK 461364 and IKK 16 drugs. ",
+          tags$em("Biochemical Genetics, 63"),
+          "(5), 3845–3862. ",
           tags$a(
-            "https://doi.org/10.1038/nature11412",
-            href = "https://doi.org/10.1038/nature11412",
-            target = "_blank",
-            rel = "noopener noreferrer"
-          )
-        ),
-        
-        tags$p(
-          "National Cancer Institute. Genomic Data Commons (GDC). ",
-          tags$a(
-            "TCGA Breast Invasive Carcinoma (TCGA-BRCA).",
-            href = "https://portal.gdc.cancer.gov/projects/TCGA-BRCA",
-            target = "_blank",
-            rel = "noopener noreferrer"
-          )
-        ),
-        
-        tags$p(
-          "National Cancer Institute. ",
-          tags$a(
-            "GDC Data Access Policies.",
-            href = "https://gdc.cancer.gov/access-data/data-access-policies",
-            target = "_blank",
-            rel = "noopener noreferrer"
-          )
-        ),
-        
-        tags$p(
-          "Love, M. I., Huber, W., & Anders, S. (2014). ",
-          "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. ",
-          tags$em("Genome Biology"),
-          ", 15, 550. ",
-          tags$a(
-            "https://doi.org/10.1186/s13059-014-0550-8",
-            href = "https://doi.org/10.1186/s13059-014-0550-8",
+            "https://doi.org/10.1007/s10528-024-10907-1",
+            href = "https://doi.org/10.1007/s10528-024-10907-1",
             target = "_blank",
             rel = "noopener noreferrer"
           )
@@ -7570,8 +7536,8 @@ about_page <- function() {
         
         tags$p(
           "Breiman, L. (2001). Random forests. ",
-          tags$em("Machine Learning"),
-          ", 45, 5–32. ",
+          tags$em("Machine Learning, 45"),
+          ", 5–32. ",
           tags$a(
             "https://doi.org/10.1023/A:1010933404324",
             href = "https://doi.org/10.1023/A:1010933404324",
@@ -7582,8 +7548,8 @@ about_page <- function() {
         
         tags$p(
           "Cortes, C., & Vapnik, V. (1995). Support-vector networks. ",
-          tags$em("Machine Learning"),
-          ", 20, 273–297. ",
+          tags$em("Machine Learning, 20"),
+          ", 273–297. ",
           tags$a(
             "https://doi.org/10.1007/BF00994018",
             href = "https://doi.org/10.1007/BF00994018",
@@ -7593,10 +7559,136 @@ about_page <- function() {
         ),
         
         tags$p(
-          "Universitas Negeri Surabaya. ",
-          "Panduan Proyek Ujian Akhir Semester Mata Kuliah Bioinformatika. ",
-          "Tahun Akademik 2026/2027."
-        )
+          "DeLong, E. R., DeLong, D. M., & Clarke-Pearson, D. L. (1988). Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach. ",
+          tags$em("Biometrics, 44"),
+          "(3), 837–845. ",
+          tags$a(
+            "https://doi.org/10.2307/2531595",
+            href = "https://doi.org/10.2307/2531595",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "Elango, R., Vishnubalaji, R., Shaath, H., & Alajez, N. M. (2021). Molecular subtyping and functional validation of TTK, TPX2, UBE2C, and LRP8 in sensitivity of TNBC to paclitaxel. ",
+          tags$em("Molecular Therapy – Methods & Clinical Development, 20"),
+          ", 601–614. ",
+          tags$a(
+            "https://doi.org/10.1016/j.omtm.2021.01.013",
+            href = "https://doi.org/10.1016/j.omtm.2021.01.013",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "Giuliano, C. J., Lin, A., Smith, J. C., Palladino, A. C., & Sheltzer, J. M. (2018). MELK expression correlates with tumor mitotic activity but is not required for cancer growth. ",
+          tags$em("eLife, 7"),
+          ", e32838. ",
+          tags$a(
+            "https://doi.org/10.7554/eLife.32838",
+            href = "https://doi.org/10.7554/eLife.32838",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "Love, M. I., Huber, W., & Anders, S. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. ",
+          tags$em("Genome Biology, 15"),
+          ", Article 550. ",
+          tags$a(
+            "https://doi.org/10.1186/s13059-014-0550-8",
+            href = "https://doi.org/10.1186/s13059-014-0550-8",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "Lu, G., Lai, Y., Wang, T., Lin, W., Lu, J., Ma, Y., Chen, Y., Ma, H., Liu, R., & Li, J. (2019). Mitochondrial fission regulator 2 (MTFR2) promotes growth, migration, invasion and tumour progression in breast cancer cells. ",
+          tags$em("Aging, 11"),
+          "(22), 10203–10219. ",
+          tags$a(
+            "https://doi.org/10.18632/aging.102442",
+            href = "https://doi.org/10.18632/aging.102442",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "National Cancer Institute. (n.d.-a). ",
+          tags$em("GDC data access policies"),
+          ". ",
+          tags$a(
+            "https://gdc.cancer.gov/access-data/data-access-policies",
+            href = "https://gdc.cancer.gov/access-data/data-access-policies",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "National Cancer Institute. (n.d.-b). ",
+          tags$em("TCGA-BRCA project"),
+          ". ",
+          tags$a(
+            "https://portal.gdc.cancer.gov/projects/TCGA-BRCA",
+            href = "https://portal.gdc.cancer.gov/projects/TCGA-BRCA",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "Robin, X., Turck, N., Hainard, A., Tiberti, N., Lisacek, F., Sanchez, J. C., & Müller, M. (2011). pROC: An open-source package for R and S+ to analyze and compare ROC curves. ",
+          tags$em("BMC Bioinformatics, 12"),
+          ", Article 77. ",
+          tags$a(
+            "https://doi.org/10.1186/1471-2105-12-77",
+            href = "https://doi.org/10.1186/1471-2105-12-77",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "The Cancer Genome Atlas Network. (2012). Comprehensive molecular portraits of human breast tumours. ",
+          tags$em("Nature, 490"),
+          ", 61–70. ",
+          tags$a(
+            "https://doi.org/10.1038/nature11412",
+            href = "https://doi.org/10.1038/nature11412",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "United Nations. (n.d.-a). ",
+          tags$em("Goal 3: Ensure healthy lives and promote well-being for all at all ages"),
+          ". ",
+          tags$a(
+            "https://sdgs.un.org/goals/goal3",
+            href = "https://sdgs.un.org/goals/goal3",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
+        
+        tags$p(
+          "United Nations. (n.d.-b). ",
+          tags$em("Goal 12: Ensure sustainable consumption and production patterns"),
+          ". ",
+          tags$a(
+            "https://sdgs.un.org/goals/goal12",
+            href = "https://sdgs.un.org/goals/goal12",
+            target = "_blank",
+            rel = "noopener noreferrer"
+          )
+        ),
       )
     ),
     
