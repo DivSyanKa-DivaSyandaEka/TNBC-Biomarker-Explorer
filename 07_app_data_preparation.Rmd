@@ -1,20 +1,17 @@
 ---
-title: "Tahap 7 - Integrasi dan Persiapan Data Aplikasi R Shiny"
+title: "Tahap 07 - Integrasi dan Persiapan Data Aplikasi R Shiny"
 author: "Rosdiana Vivia Syandana (23031554171)"
-date: "`r Sys.Date()`"
+date: "`r format(Sys.Date(), '%d-%m-%Y')`"
 output:
-  pdf_document:
+  html_document:
     toc: true
-    number_sections: true
-    latex_engine: xelatex
-fontsize: 10pt
-geometry: margin=2cm
-papersize: a4
-header-includes:
-  - \usepackage{booktabs}
-  - \usepackage{adjustbox}
-  - \usepackage{float}
-  - \floatplacement{table}{H}
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    highlight: tango
+    code_folding: show
+    number_sections: false
+    self_contained: true
 ---
 
 # Pendahuluan
